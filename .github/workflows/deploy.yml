@@ -29,14 +29,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Run tests
+        run: npm test
+
       - name: Build
         run: npm run build
 
-      # Publishes dist/ to the gh-pages branch. GitHub enables Pages
-      # automatically for a gh-pages branch, which avoids the
-      # "Create Pages site failed: Resource not accessible by integration"
-      # error from actions/configure-pages (creating a Pages site via the
-      # Actions token requires admin rights the token does not have).
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
